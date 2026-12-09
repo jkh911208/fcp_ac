@@ -3,7 +3,7 @@
 Running state of the project. Read this first after a break — it is meant to be enough on its own.
 Plan of record: [FCP_CAPTION_SPEC.md](FCP_CAPTION_SPEC.md). Working rules: [CLAUDE.md](CLAUDE.md).
 
-**Last updated:** 2026-11-25 · **M0–M3 and M5 are done. M4 is deferred by the user.**
+**Last updated:** 2026-12-08 · **M0–M3 and M5 are done. M4 is deferred by the user.**
 The extension runs in Final Cut Pro's sidebar and the whole round trip has been verified by hand:
 drag a project in, get Korean captions on the timeline, as captions or titles or both, styled.
 Signed, notarized and published from this Mac; GitHub only hosts the file.
@@ -533,6 +533,17 @@ connected above it, before any of today's changes; that case was not checked sep
 
 ## Next
 
+- **Whisper appends `감사합니다` that nobody said.** Measured 2026-12-08 while testing BuzzASR
+  ([docs/SPIKE_BUZZASR.md](docs/SPIKE_BUZZASR.md)): the shipped large-v3 ended 29 of 382 FLEURS
+  Korean sentences with it, once with `MBC 뉴스 김성현입니다.` On the timeline that is a caption
+  over silence. How often it lands in real long footage is unmeasured; that is the next step,
+  before choosing a fix.
+- **Alternative models, measured:** BuzzASR/korean (large-v3 fine-tune) converts to WhisperKit
+  cleanly but is not better once number style and the phantom phrase are taken out, and it drops
+  punctuation, which `CaptionBuilder` splits on. Not shipped. Qwen3-ASR: see the
+  `qwen3-asr-spike` branch. Cohere Transcribe 2 (Apache-2.0, released 2026-12-07, native word
+  timestamps, best Korean FLEURS CER on its own card) is unmeasured and has no CoreML build yet;
+  `Tools/asr-eval` can score it against large-v3 once it runs on this Mac.
 - **M4 (OpenRouter engine, Keychain, Settings)** if the user ever wants it — see below.
 - **Transcription results are lost if the panel closes** or the extension is reinstalled. Nothing
   is persisted between a run and the save. On a 20-minute clip that is 20 minutes thrown away.
